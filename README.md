@@ -48,6 +48,12 @@ Run `python3 -m unittest -v test_lifecycle` without additional dependencies. The
 
 This experiment isolates the business logic for one synthetic item and one currency. The source names are fixture labels. It does not establish authenticated source identity, cloud latency, or real vendor integration. The existing MCP snapshot demo remains separate.
 
+## Specification and governance
+
+Intelligent Context AI maintains the official Super API specification. Anyone can propose a change. The [lifecycle contract](spec/lifecycle.md) is a working draft. The Python, SQLite, and MCP previews are reference experiments. An official specification version is published through a versioned release approved by the maintainers.
+
+See [Contributing](CONTRIBUTING.md) for workflow feedback, proposed spec changes, and how decisions are recorded.
+
 ## Early adopters
 
 Open a GitHub issue with a workflow, its participating applications, the handoff that loses context, and the evidence that should close the work. Use synthetic examples. Two questions we want to test:
