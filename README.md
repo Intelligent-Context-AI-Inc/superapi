@@ -42,6 +42,12 @@ To connect a local MCP client, configure the stdio command as the absolute path 
 
 The server has no write tools, remote listener, or live connectors. The fixture actor roles illustrate the workflow. A live adapter would require server-enforced identity, authorization, and evidence validation. The SDK dependency is optional for the original offline example.
 
+## Stateful synthetic lifecycle test
+
+Run `python3 -m unittest -v test_lifecycle` without additional dependencies. The test uses a temporary SQLite database and synthetic procurement and ledger inputs. It covers missing terms, qualified exposure, a supplier promise, denied or mismatched closure, posted credit, restart and replay, a later terms revision, and credit reversal. The item and owner stay stable, and financial fields are scoped to the PayGuardrail payload.
+
+This experiment isolates the business logic for one synthetic item and one currency. The source names are fixture labels. It does not establish authenticated source identity, cloud latency, or real vendor integration. The existing MCP snapshot demo remains separate.
+
 ## Early adopters
 
 Open a GitHub issue with a workflow, its participating applications, the handoff that loses context, and the evidence that should close the work. Use synthetic examples. Two questions we want to test:
