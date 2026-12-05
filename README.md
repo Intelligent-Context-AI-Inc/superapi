@@ -23,6 +23,25 @@ The example runs two synthetic procurement and finance source combinations. Both
 
 The local reference uses trusted fixture actors and in-memory state. Authentication, authorization, durable storage, concurrency, and HTTP transport are future design work. The posted-credit checks illustrate PayGuardrail business rules.
 
+## Read-only MCP example
+
+The Super API defines the workflow contract. MCP gives an agent a way to read it. This example runs over local stdio and exposes one tool that reads two fixed snapshots of the same synthetic finding. The snapshot argument selects fixture data. It cannot change the underlying finding.
+
+With Python 3.10 or later, install the pinned [MCP Python SDK v1](https://py.sdk.modelcontextprotocol.io/v1/) in a virtual environment and run the smoke check:
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-mcp.txt
+    .venv/bin/python mcp_smoke.py
+
+To connect a local MCP client, configure the stdio command as the absolute path to `.venv/bin/python` and its sole argument as the absolute path to `mcp_server.py`. Use the equivalent virtual-environment Python path on Windows.
+
+| Tool call | What it returns |
+| --- | --- |
+| `get_finding({"snapshot":"promise_recorded"})` | Finding and owner, pending recovery, zero realized recovery |
+| `get_finding({"snapshot":"credit_verified"})` | Same finding and owner, verified closure, USD 2,000 in synthetic recovery, ERP evidence reference |
+
+The server has no write tools, remote listener, or live connectors. The fixture actor roles illustrate the workflow. A live adapter would require server-enforced identity, authorization, and evidence validation. The SDK dependency is optional for the original offline example.
+
 ## Early adopters
 
 Open a GitHub issue with a workflow, its participating applications, the handoff that loses context, and the evidence that should close the work. Use synthetic examples. Two questions we want to test:
